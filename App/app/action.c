@@ -85,8 +85,10 @@ static void ACTION_Beam(void);
 #endif
 #endif
 
+#ifndef ENABLE_FEAT_STERANIAN_RECEIVE_ONLY_MODE
 #ifdef ENABLE_FEAT_F4HWN_OVERLAY_APPS
 static void ACTION_ToneCall(void);
+#endif
 #endif
 
 #if defined(ENABLE_FMRADIO_EMBEDDED)
@@ -584,6 +586,7 @@ static void ACTION_LaunchApp(uint8_t shortcut)
 }
 #endif
 
+#ifndef ENABLE_FEAT_STERANIAN_RECEIVE_ONLY_MODE
 #if defined(ENABLE_FEAT_F4HWN_OVERLAY_APPS) && !defined(ENABLE_FEAT_F4HWN_BEAM)
 static void ACTION_Beam(void)
 {
@@ -602,6 +605,7 @@ static void ACTION_ToneCall(void)
 #endif
     ACTION_LaunchApp(APP_SHORTCUT_TONECALL);
 }
+#endif
 #endif
 
 #if defined(ENABLE_FEAT_F4HWN_FOXHUNT) || defined(ENABLE_FEAT_F4HWN_OVERLAY_APPS)

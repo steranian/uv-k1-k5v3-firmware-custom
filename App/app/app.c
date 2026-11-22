@@ -2175,19 +2175,20 @@ void APP_TimeSlice500ms(void)
         gUpdateStatus = true;
 
         // ★ 復帰時の音声アンプ・FMラジオミュート解除処理
-    #ifdef ENABLE_FEAT_STERANIAN_SLEEPMUTE
+#ifdef ENABLE_FEAT_STERANIAN_SLEEPMUTE
+    #ifdef ENABLE_FMRADIO_EMBEDDED
         if (gFmRadioMode) {
-    #ifdef ENABLE_FMRADIO
             BK1080_Mute(false);
-    #endif
             AUDIO_AudioPathOn();
             gEnableSpeaker = true;
-        } else {
+        } else
+    #endif
+        {
             RADIO_SetModulation(gRxVfo->Modulation); // BK4829のAFミュート解除
             AUDIO_AudioPathOn();                      // 音声アンプON
             gEnableSpeaker = true;
         }
-    #endif
+#endif
     }
 
     if(gCurrentFunction != FUNCTION_TRANSMIT && !FUNCTION_IsRx()
@@ -2216,13 +2217,12 @@ void APP_TimeSlice500ms(void)
             AUDIO_AudioPathOff();
             gEnableSpeaker = false;
             BK4819_SetAF(BK4819_AF_MUTE);
-    #ifdef ENABLE_FMRADIO
+    #ifdef ENABLE_FMRADIO_EMBEDDED
             if (gFmRadioMode) {
                 BK1080_Mute(true);
             }
     #endif
 #endif
-
         }
         else if(gSleepModeCountdown_500ms != 0 && gSleepModeCountdown_500ms < 21 && gSetting_set_off != 0)
         {
@@ -2249,6 +2249,7 @@ void APP_TimeSlice500ms(void)
         BK4819_ToggleGpioOut(BK4819_GPIO5_PIN1_RED, (counter == 0));
     }
 #endif
+
 
     if (gReducedService)
     {
